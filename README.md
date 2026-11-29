@@ -8,7 +8,7 @@
 
 > Flowscripter plugin API: interfaces for command and component plugins
 
-> Work in progress.
+Work in progress.
 
 ## Bun Module Usage
 
