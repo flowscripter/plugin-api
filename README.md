@@ -1,10 +1,10 @@
 # plugin-api
 
-[![version](https://img.shields.io/github/v/release/flowscripter/plugin-api?sort=semver)](https://github.com/flowscripter/plugin-api/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/plugin-api/release-bun-library.yml)](https://github.com/flowscripter/plugin-api/actions/workflows/release-bun-library.yml)
-[![coverage](https://codecov.io/gh/flowscripter/plugin-api/graph/badge.svg?token=uWK0oWsBjr)](https://codecov.io/gh/flowscripter/plugin-api)
-[![docs](https://img.shields.io/badge/docs-API-blue)](https://flowscripter.github.io/plugin-api/index.html)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/plugin-api)](https://github.com/flowscripter/plugin-api/blob/main/LICENSE)
+[![version](https://raw.githubusercontent.com/flowscripter/plugin-api/badges/version.svg)](https://github.com/flowscripter/plugin-api/releases)
+[![build](https://github.com/flowscripter/plugin-api/actions/workflows/release-bun-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/plugin-api/actions/workflows/release-bun-library.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/plugin-api/badges/coverage.svg)](https://github.com/flowscripter/plugin-api/actions/workflows/release-bun-library.yml?query=branch%3Amain)
+[![docs](https://raw.githubusercontent.com/flowscripter/plugin-api/badges/docs.svg)](https://flowscripter.github.io/plugin-api/index.html)
+[![license](https://raw.githubusercontent.com/flowscripter/plugin-api/badges/license.svg)](https://github.com/flowscripter/plugin-api/blob/main/LICENSE)
 
 > Flowscripter plugin API: interfaces for command and component plugins
 
