@@ -1,6 +1,6 @@
 {
   "name": "@flowscripter/plugin-api",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Flowscripter plugin API: interfaces for command and component plugins",
   "keywords": [
     "api",
