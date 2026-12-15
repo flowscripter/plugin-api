@@ -47,6 +47,27 @@ const plugin = createComponentPlugin({
 });
 ```
 
+### Plugin Package JSON
+
+A plugin declares its metadata under the `flowscripter-plugin` key (exported as `PACKAGE_JSON_NAMESPACE`) in its `package.json`, and lists the same string in `keywords` so hosts can find it on npm. `pluginData.pluginApiVersion` (key exported as `PLUGIN_API_VERSION_KEY`) is the plugin-api range the plugin supports, and must equal its `@flowscripter/plugin-api` range in `peerDependencies`:
+
+```json
+{
+  "keywords": ["flowscripter-plugin"],
+  "peerDependencies": {
+    "@flowscripter/plugin-api": "^2.2.0"
+  },
+  "flowscripter-plugin": {
+    "extensionPoints": ["FLOWSCRIPTER_DATASTORE"],
+    "pluginData": {
+      "pluginApiVersion": "^2.2.0"
+    }
+  }
+}
+```
+
+Hosts check their plugin-api version against `pluginApiVersion` before installing or using a plugin. The [plugin template](template/) has this `package.json` and a test that fails when the two ranges differ.
+
 ## Development
 
 Install dependencies:
