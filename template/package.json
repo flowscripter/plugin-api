@@ -1,0 +1,20 @@
+{
+  "name": "my-flowscripter-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "keywords": [
+    "flowscripter-plugin"
+  ],
+  "type": "module",
+  "peerDependencies": {
+    "@flowscripter/plugin-api": "^2.2.0"
+  },
+  "flowscripter-plugin": {
+    "extensionPoints": [
+      "FLOWSCRIPTER_DATASTORE"
+    ],
+    "pluginData": {
+      "pluginApiVersion": "^2.2.0"
+    }
+  }
+}
