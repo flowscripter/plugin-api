@@ -49,7 +49,7 @@ const plugin = createComponentPlugin({
 
 ### Plugin Package JSON
 
-A plugin declares its metadata under the `flowscripter-plugin` key (exported as `PACKAGE_JSON_NAMESPACE`) in its `package.json`, and lists the same string in `keywords` so hosts can find it on npm. `pluginData.pluginApiVersion` (key exported as `PLUGIN_API_VERSION_KEY`) is the plugin-api range the plugin supports, and must equal its `@flowscripter/plugin-api` range in `peerDependencies`:
+A plugin declares its metadata under the `flowscripter-plugin` key (exported as [`PACKAGE_JSON_NAMESPACE`](https://flowscripter.github.io/plugin-api/variables/PACKAGE_JSON_NAMESPACE.html)) in its `package.json`, and lists the same string in `keywords` so hosts can find it on npm. `pluginData.pluginApiVersion` (key exported as [`PLUGIN_API_VERSION_KEY`](https://flowscripter.github.io/plugin-api/variables/PLUGIN_API_VERSION_KEY.html)) is the plugin-api range the plugin supports, and must equal its `@flowscripter/plugin-api` range in `peerDependencies`:
 
 ```json
 {
@@ -98,7 +98,7 @@ Generate HTML API Documentation:
 
 ### Overview
 
-A component plugin provides factories for data models and datastores. The runtime calls each factory with a `RuntimeContext`, which gives components logging, output, progress and metric reporting, and access to the registry, datastore manager, session manager and the active session. A `Session` holds the processing `Graph` and exposes its data entries.
+A component plugin provides factories for data models and datastores. The runtime calls each factory with a [`RuntimeContext`](https://flowscripter.github.io/plugin-api/interfaces/RuntimeContext.html), which gives components logging, output, progress and metric reporting, and access to the registry, datastore manager, session manager and the active session. A [`Session`](https://flowscripter.github.io/plugin-api/interfaces/Session.html) holds the processing [`Graph`](https://flowscripter.github.io/plugin-api/types/Graph.html) and exposes its data entries.
 
 ```mermaid
 classDiagram
