@@ -21,7 +21,7 @@ async function runTemplateTests(pluginApiVersion?: string): Promise<number> {
       stdout: "ignore",
       stderr: "ignore",
     });
-    return result.exitCode;
+    return result.exitCode ?? -1;
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
