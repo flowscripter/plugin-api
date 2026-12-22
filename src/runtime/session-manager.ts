@@ -1,5 +1,7 @@
 import type { Session } from "../processing/session.ts";
+import type { ComponentHandle } from "./handle.ts";
 
 export interface SessionManager {
-  getAll(): Iterable<[string, Session]>;
+  getAll(): AsyncIterable<ComponentHandle>;
+  get(handle: string): Promise<Session | undefined>;
 }

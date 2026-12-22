@@ -105,14 +105,19 @@ classDiagram
     class FlowscripterComponent~TConfig~ {
         <<interface>>
         +config TConfig
-        +dispose() void
+        +dispose() Promise~void~
     }
     class DataModel {
         <<interface>>
     }
     class DataEntry {
         <<interface>>
-        +model DataModel
+        +modelHandle string
+    }
+    class ComponentHandle {
+        <<interface>>
+        +handle string
+        +kind ComponentKind
     }
     class Datastore {
         <<interface>>
@@ -128,16 +133,20 @@ classDiagram
     }
     class SessionManager {
         <<interface>>
-        +getAll() Iterable~Session~
+        +getAll() AsyncIterable~ComponentHandle~
+        +get(handle string) Promise~Session~
     }
     class DatastoreManager {
         <<interface>>
-        +getAll() Iterable~Datastore~
+        +getAll() AsyncIterable~ComponentHandle~
+        +get(handle string) Promise~Datastore~
     }
     class Registry {
         <<interface>>
-        +getAllDatastores() Iterable~Datastore~
-        +getAllDataModels() Iterable~DataModel~
+        +getAllDatastores() AsyncIterable~ComponentHandle~
+        +getAllDataModels() AsyncIterable~ComponentHandle~
+        +getDatastore(handle string) Promise~Datastore~
+        +getDataModel(handle string) Promise~DataModel~
     }
     class RuntimeContext {
         <<interface>>
@@ -166,12 +175,15 @@ classDiagram
 
     FlowscripterComponent <|-- DataModel
     FlowscripterComponent <|-- Datastore
-    DataEntry --> DataModel
+    DataEntry ..> DataModel : modelHandle
     Datastore ..> DataEntry
     Session --> Graph
     Session ..> DataEntry
+    SessionManager ..> ComponentHandle
     SessionManager ..> Session
+    DatastoreManager ..> ComponentHandle
     DatastoreManager ..> Datastore
+    Registry ..> ComponentHandle
     Registry ..> Datastore
     Registry ..> DataModel
     RuntimeContext --> Registry
@@ -183,6 +195,18 @@ classDiagram
     ComponentPlugin ..> ComponentFactory
     ComponentFactory ..> ComponentConfigError : throws
 ```
+
+### Interface Rules
+
+Every interface that crosses the plugin/host line is kept usable across a Worker or process boundary, so plugins written today keep working if a host later runs them in a sandbox (see [ADR 0002](design/adr/0002-boundary-ready-interfaces.md)). Interface authors follow these rules:
+
+- Each method returns a `Promise`, an `AsyncIterable` or `void`.
+- Every argument and result is structured-cloneable or a [`ComponentHandle`](https://flowscripter.github.io/plugin-api/interfaces/ComponentHandle.html).
+- Live components are listed as handles and resolved through their owner, for example `registry.getDatastore(handle)` on [`Registry`](https://flowscripter.github.io/plugin-api/interfaces/Registry.html). In-process the resolved object is the component itself.
+- No member is a synchronous getter of host state. `config` is a snapshot taken when the component is created.
+- [`Logger`](https://flowscripter.github.io/plugin-api/interfaces/Logger.html) keeps its lazy `debug` callback and `error` cause; a boundary implementation evaluates and reduces them on the plugin side.
+
+`tests/boundary_test.ts` checks these rules at type level, so `tsc --noEmit` fails when a crossing interface breaks them.
 
 ### API
 

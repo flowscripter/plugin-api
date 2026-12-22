@@ -3,8 +3,12 @@
  * validated by the component itself.
  */
 export interface FlowscripterComponent<TConfig = unknown> {
+  /**
+   * A structured-cloneable snapshot of the config, taken when the component is created. It is not
+   * live state.
+   */
   readonly config: TConfig;
-  dispose?(): void | Promise<void>;
+  dispose?(): Promise<void>;
 }
 
 /**
