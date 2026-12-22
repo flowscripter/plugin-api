@@ -1,5 +1,6 @@
-import type { DataModel } from "./data-model.ts";
-
 export interface DataEntry {
-  readonly model: DataModel;
+  /**
+   * Handle of the entry's data model; resolve it with `Registry.getDataModel`.
+   */
+  readonly modelHandle: string;
 }

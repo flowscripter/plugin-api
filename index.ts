@@ -12,6 +12,7 @@ export type { Datastore } from "./src/data/datastore.ts";
 export type { Graph } from "./src/processing/graph.ts";
 export type { Session } from "./src/processing/session.ts";
 export type { DatastoreManager } from "./src/runtime/datastore-manager.ts";
+export type { ComponentHandle, ComponentKind } from "./src/runtime/handle.ts";
 export type { Registry } from "./src/runtime/registry.ts";
 export type {
   LogFields,
