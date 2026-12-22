@@ -20,6 +20,10 @@ export type LogFields = Readonly<Record<string, StructuredValue>>;
 
 /**
  * Levelled sink for runtime processing events (diagnostics, not results).
+ *
+ * Across a Worker or process boundary, the lazy `debug` callback runs on the plugin side before
+ * anything is sent, and an `error` cause is reduced on the plugin side to `name`, `message`, `stack`
+ * and a cloneable `cause` chain before it crosses.
  */
 export interface Logger {
   /**
@@ -36,7 +40,8 @@ export interface Logger {
 }
 
 /**
- * Sink for the results of runtime processing (distinct from {@link Logger}).
+ * Sink for the results of runtime processing (distinct from {@link Logger}). Values are
+ * structured-cloneable, so they cross a Worker or process boundary unchanged.
  */
 export interface Output {
   write(value: string | StructuredValue): void;
