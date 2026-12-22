@@ -41,9 +41,8 @@ type Cloneable =
 /** A lazy log message, evaluated on the plugin side before anything crosses. */
 type LazyMessage = () => string;
 
-declare const unknownCause: unique symbol;
 /** Allows an `unknown` argument, reduced on the plugin side to a cloneable form before it crosses. */
-type UnknownCause = typeof unknownCause;
+type UnknownCause = { readonly __unknownCause: true };
 
 type AllTrue<X> = false extends X ? false : true;
 
