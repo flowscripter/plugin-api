@@ -30,7 +30,9 @@ const datastoreFactory: ComponentFactory<{ path?: string }, Datastore> = {
   defaultConfig: {},
   create: async (context, config) => {
     if (config.path !== undefined && config.path === "") {
-      throw new ComponentConfigError("path must not be empty", { field: "path" });
+      throw new ComponentConfigError("path must not be empty", {
+        field: "path",
+      });
     }
     context.logger.info("creating datastore", { path: config.path ?? null });
     return {
@@ -84,11 +86,17 @@ Test:
 
 Format:
 
-`bunx oxfmt`
+`bun fmt`
 
-Lint:
+Format check:
 
-`bunx oxlint index.ts src/ tests/`
+`bun fmt --check`
+
+Lint (warnings fail the check):
+
+`bun lint --max-warnings=0 index.ts src/ tests/`
+
+Formatting and linting use Bun's built-in `bun fmt` and `bun lint` (Bun 1.4.6 or newer) with their default style and rules. Lint warnings fail the check, as they do in CI.
 
 Generate HTML API Documentation:
 

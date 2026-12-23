@@ -1,4 +1,7 @@
-import type { ExtensionDescriptor, Plugin } from "@flowscripter/dynamic-plugin-framework";
+import type {
+  ExtensionDescriptor,
+  Plugin,
+} from "@flowscripter/dynamic-plugin-framework";
 import type { DataModel } from "../data/data-model.ts";
 import type { Datastore } from "../data/datastore.ts";
 import type { RuntimeContext } from "../runtime/runtime-context.ts";
@@ -40,14 +43,18 @@ export interface ComponentFactory<TConfig, TComponent> {
 export interface DataModelExtensionDescriptor extends ExtensionDescriptor {
   readonly extensionPoint: typeof FLOWSCRIPTER_DATA_MODEL;
   readonly factory: {
-    create(hostData?: Map<string, string>): Promise<ComponentFactory<unknown, DataModel>>;
+    create(
+      hostData?: Map<string, string>,
+    ): Promise<ComponentFactory<unknown, DataModel>>;
   };
 }
 
 export interface DatastoreExtensionDescriptor extends ExtensionDescriptor {
   readonly extensionPoint: typeof FLOWSCRIPTER_DATASTORE;
   readonly factory: {
-    create(hostData?: Map<string, string>): Promise<ComponentFactory<unknown, Datastore>>;
+    create(
+      hostData?: Map<string, string>,
+    ): Promise<ComponentFactory<unknown, Datastore>>;
   };
 }
 

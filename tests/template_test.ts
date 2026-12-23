@@ -13,7 +13,8 @@ async function runTemplateTests(pluginApiVersion?: string): Promise<number> {
     if (pluginApiVersion !== undefined) {
       const pkgPath = path.join(dir, "package.json");
       const pkg = await Bun.file(pkgPath).json();
-      pkg[PACKAGE_JSON_NAMESPACE].pluginData[PLUGIN_API_VERSION_KEY] = pluginApiVersion;
+      pkg[PACKAGE_JSON_NAMESPACE].pluginData[PLUGIN_API_VERSION_KEY] =
+        pluginApiVersion;
       await Bun.write(pkgPath, JSON.stringify(pkg, null, 2));
     }
     const result = Bun.spawnSync([process.execPath, "test"], {

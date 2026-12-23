@@ -73,7 +73,9 @@ type MethodOk<F, Extra> = F extends (...args: infer P) => infer R
   : false;
 
 type MethodKeys<T> = {
-  [K in keyof T]-?: NonNullable<T[K]> extends (...args: never[]) => unknown ? K : never;
+  [K in keyof T]-?: NonNullable<T[K]> extends (...args: never[]) => unknown
+    ? K
+    : never;
 }[keyof T];
 
 /**
@@ -82,12 +84,16 @@ type MethodKeys<T> = {
  */
 type CrossesBoundary<T, Extra = never> =
   AllTrue<
-    { [K in MethodKeys<T>]-?: MethodOk<NonNullable<T[K]>, Extra> }[MethodKeys<T>]
+    {
+      [K in MethodKeys<T>]-?: MethodOk<NonNullable<T[K]>, Extra>;
+    }[MethodKeys<T>]
   > extends true
     ? T
     : never;
 
-type IsOk<T, Extra = never> = [CrossesBoundary<T, Extra>] extends [never] ? false : true;
+type IsOk<T, Extra = never> = [CrossesBoundary<T, Extra>] extends [never]
+  ? false
+  : true;
 
 type PropertiesCloneable<T> = [T[keyof T]] extends [Cloneable] ? true : false;
 
@@ -129,7 +135,9 @@ describe("boundary-ready interfaces", () => {
 
   test("a sync method fails typecheck when asserted to cross", () => {
     // @ts-expect-error a synchronous Iterable result cannot cross
-    const bad: true = true satisfies IsOk<{ getAll(): Iterable<ComponentHandle> }>;
+    const bad: true = true satisfies IsOk<{
+      getAll(): Iterable<ComponentHandle>;
+    }>;
     expect(bad).toBe(true);
   });
 

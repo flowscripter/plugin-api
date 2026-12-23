@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { ExtensionDescriptor, Plugin } from "@flowscripter/dynamic-plugin-framework";
+import type {
+  ExtensionDescriptor,
+  Plugin,
+} from "@flowscripter/dynamic-plugin-framework";
 import {
   createCLIPlugin,
   createComponentPlugin,
@@ -30,7 +33,8 @@ const _typedFactory: ComponentFactory<{ n: number }, DataModel> = {
   defaultConfig: { n: 1 },
   create: async (_context, config) => ({ config }),
 };
-const _unknownConfigFactory: ComponentFactory<unknown, DataModel> = _typedFactory;
+const _unknownConfigFactory: ComponentFactory<unknown, DataModel> =
+  _typedFactory;
 
 const modelFactory: ComponentFactory<unknown, DataModel> = {
   create: async () => ({ config: {} }),
@@ -59,7 +63,9 @@ describe("createComponentPlugin", () => {
       FLOWSCRIPTER_DATA_MODEL,
       FLOWSCRIPTER_DATASTORE,
     ]);
-    const created = await Promise.all(plugin.extensionDescriptors.map((d) => d.factory.create()));
+    const created = await Promise.all(
+      plugin.extensionDescriptors.map((d) => d.factory.create()),
+    );
     expect(created).toEqual([modelFactory, storeFactory]);
   });
 
@@ -77,7 +83,10 @@ describe("createComponentPlugin", () => {
   });
 
   test("omits extensionData keys which are not provided", () => {
-    const plugin = createComponentPlugin({ dataModelFactory: modelFactory, componentName: "X" });
+    const plugin = createComponentPlugin({
+      dataModelFactory: modelFactory,
+      componentName: "X",
+    });
     const data = plugin.extensionDescriptors[0].extensionData;
     expect(data?.get(COMPONENT_NAME_KEY)).toBe("X");
     expect(data?.has(COMPONENT_VERSION_KEY)).toBe(false);
@@ -87,7 +96,11 @@ describe("createComponentPlugin", () => {
 describe("ComponentConfigError", () => {
   test("carries handle, field and cause", () => {
     const cause = new Error("root");
-    const e = new ComponentConfigError("bad", { handle: "h", field: "f", cause });
+    const e = new ComponentConfigError("bad", {
+      handle: "h",
+      field: "f",
+      cause,
+    });
     expect(e).toBeInstanceOf(Error);
     expect(e.name).toBe("ComponentConfigError");
     expect(e.message).toBe("bad");

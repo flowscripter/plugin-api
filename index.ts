@@ -25,7 +25,10 @@ export type {
   StructuredValue,
 } from "./src/runtime/runtime-context.ts";
 export type { SessionManager } from "./src/runtime/session-manager.ts";
-export type { ComponentPluginOptions, FactoryOrProvider } from "./src/plugin/helper.ts";
+export type {
+  ComponentPluginOptions,
+  FactoryOrProvider,
+} from "./src/plugin/helper.ts";
 export { createComponentPlugin } from "./src/plugin/helper.ts";
 export type {
   ComponentFactory,
