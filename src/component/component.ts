@@ -19,7 +19,10 @@ export class ComponentConfigError extends Error {
   readonly handle?: string;
   readonly field?: string;
 
-  constructor(message: string, details: { handle?: string; field?: string; cause?: unknown } = {}) {
+  constructor(
+    message: string,
+    details: { handle?: string; field?: string; cause?: unknown } = {},
+  ) {
     super(message, { cause: details.cause });
     this.name = "ComponentConfigError";
     this.handle = details.handle;

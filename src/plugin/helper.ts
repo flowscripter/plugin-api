@@ -11,8 +11,12 @@ import type { ComponentFactory, ComponentPlugin } from "./plugin.ts";
 export type FactoryOrProvider<T> = T | (() => Promise<T>);
 
 export interface ComponentPluginOptions {
-  readonly dataModelFactory?: FactoryOrProvider<ComponentFactory<unknown, DataModel>>;
-  readonly datastoreFactory?: FactoryOrProvider<ComponentFactory<unknown, Datastore>>;
+  readonly dataModelFactory?: FactoryOrProvider<
+    ComponentFactory<unknown, DataModel>
+  >;
+  readonly datastoreFactory?: FactoryOrProvider<
+    ComponentFactory<unknown, Datastore>
+  >;
   readonly pluginData?: ReadonlyMap<string, string>;
   /** Human readable name, set as `extensionData` `componentName` on each descriptor. */
   readonly componentName?: string;
@@ -20,7 +24,9 @@ export interface ComponentPluginOptions {
   readonly componentVersion?: string;
 }
 
-export async function resolve<T extends object>(value: FactoryOrProvider<T>): Promise<T> {
+export async function resolve<T extends object>(
+  value: FactoryOrProvider<T>,
+): Promise<T> {
   return typeof value === "function" ? (value as () => Promise<T>)() : value;
 }
 
@@ -28,13 +34,23 @@ export async function resolve<T extends object>(value: FactoryOrProvider<T>): Pr
  * Build a {@link ComponentPlugin} from component factories (or factory functions), without
  * needing to hand-construct extension descriptors.
  */
-export function createComponentPlugin(options: ComponentPluginOptions): ComponentPlugin {
-  const extensionDescriptors: ComponentPlugin["extensionDescriptors"][number][] = [];
-  const { dataModelFactory, datastoreFactory, componentName, componentVersion } = options;
+export function createComponentPlugin(
+  options: ComponentPluginOptions,
+): ComponentPlugin {
+  const extensionDescriptors: ComponentPlugin["extensionDescriptors"][number][] =
+    [];
+  const {
+    dataModelFactory,
+    datastoreFactory,
+    componentName,
+    componentVersion,
+  } = options;
 
   const extensionData = new Map<string, string>();
-  if (componentName !== undefined) extensionData.set(COMPONENT_NAME_KEY, componentName);
-  if (componentVersion !== undefined) extensionData.set(COMPONENT_VERSION_KEY, componentVersion);
+  if (componentName !== undefined)
+    extensionData.set(COMPONENT_NAME_KEY, componentName);
+  if (componentVersion !== undefined)
+    extensionData.set(COMPONENT_VERSION_KEY, componentVersion);
 
   if (dataModelFactory) {
     extensionDescriptors.push({
